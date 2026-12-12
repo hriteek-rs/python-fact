@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="An interactive visual lesson explaining factorials, including why zero factorial equals one.">
+  <title>Factorial, Made Visual</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Factorial Made Visual home">
+      <span class="brand-mark">!</span>
+      <span>Factorial, Made Visual</span>
+    </a>
+    <span class="tag">NEB Grade 10 · Python</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">MATH → LOGIC → CODE</p>
+      <h1>Factorial isn't magic.<br><span>Watch the pattern.</span></h1>
+      <p class="intro">See how multiplication builds a factorial, why <strong>0! = 1</strong>, and how the same idea becomes a Python loop.</p>
+    </section>
+
+    <section class="panel explorer" aria-labelledby="explorer-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / EXPLORE THE PATTERN</p>
+          <h2 id="explorer-title">Build a factorial</h2>
+        </div>
+        <span class="step-counter" id="stepCounter">Step 0 of 5</span>
+      </div>
+
+      <div class="controls">
+        <label for="numberPicker">Choose a number</label>
+        <div class="number-control">
+          <input id="numberPicker" type="range" min="0" max="8" value="5">
+          <output id="numberValue" for="numberPicker">5</output>
+        </div>
+      </div>
+
+      <div class="equation-area" aria-live="polite">
+        <div class="equation-label">THE FACTORIAL EXPRESSION</div>
+        <div class="equation" id="equation">5! = 5 × 4 × 3 × 2 × 1</div>
+        <div class="result-line">
+          <span>Current product</span>
+          <strong id="result">120</strong>
+        </div>
+      </div>
+
+      <div class="number-track" id="numberTrack" aria-label="Multiplication steps"></div>
+
+      <div class="step-explanation">
+        <span class="step-icon" id="stepIcon">↳</span>
+        <p id="stepText">Press Next to watch each multiplication happen.</p>
+      </div>
+
+      <div class="player-controls">
+        <button class="button secondary" id="resetButton" type="button">Reset</button>
+        <div class="player-right">
+          <button class="button secondary" id="prevButton" type="button" disabled>← Back</button>
+          <button class="button primary" id="nextButton" type="button">Next step →</button>
+          <button class="button play" id="playButton" type="button">▶ Auto play</button>
+        </div>
+      </div>
+      <p class="hint">Tip: Set the number to 0. Notice what happens when there are no multiplication steps.</p>
+    </section>
+
+    <section class="panel zero-proof" aria-labelledby="zero-title">
+      <p class="eyebrow">02 / THE MATHEMATICAL REASON</p>
+      <h2 id="zero-title">Why is <span class="accent">0! = 1</span>?</h2>
+      <p class="section-intro">Use the relationship between consecutive factorials. We already know that 1! = 1.</p>
+      <div class="proof-flow">
+        <div class="proof-card">
+          <span class="proof-number">1</span>
+          <p>Start with the factorial relationship</p>
+          <strong>n! = n × (n − 1)!</strong>
+        </div>
+        <div class="proof-arrow">↓</div>
+        <div class="proof-card">
+          <span class="proof-number">2</span>
+          <p>Put n = 1</p>
+          <strong>1! = 1 × 0!</strong>
+        </div>
+        <div class="proof-arrow">↓</div>
+        <div class="proof-card">
+          <span class="proof-number">3</span>
+          <p>Since 1! = 1</p>
+          <strong>1 = 1 × 0!</strong>
+        </div>
+        <div class="proof-arrow">↓</div>
+        <div class="proof-card final-proof">
+          <span class="proof-number">4</span>
+          <p>Divide both sides by 1</p>
+          <strong>0! = 1</strong>
+        </div>
+      </div>
+      <p class="takeaway"><strong>Remember:</strong> Zero factorial is defined as 1. This keeps the factorial relationship consistent.</p>
+    </section>
+
+    <section class="panel code-section" aria-labelledby="code-title">
+      <p class="eyebrow">03 / TURN THE MATH INTO PYTHON</p>
+      <h2 id="code-title">From repeated multiplication to a loop</h2>
+      <p class="section-intro">The loop visits each number from 1 to n. The variable <code>fact</code> keeps the running product.</p>
+      <div class="code-window">
+        <div class="code-top"><span></span><span></span><span></span><small>factorial.py</small></div>
+        <pre><code><span class="kw">def</span> <span class="fn">factorial</span>():
+    n = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Enter a number: "</span>))
+    fact = <span class="num">1</span>
+
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="num">1</span>, n + <span class="num">1</span>):
+        fact = fact * i
+
+    <span class="fn">print</span>(<span class="str">"Factorial ="</span>, fact)
+
+factorial()</code></pre>
+      </div>
+      <div class="code-notes">
+        <div><strong>Why `fact = 1`?</strong><p>Because 1 is the multiplicative identity. Starting at 0 would make every product 0.</p></div>
+        <div><strong>Why `n + 1`?</strong><p>Python's <code>range()</code> excludes its ending value. So <code>range(1, 6)</code> produces 1, 2, 3, 4, 5.</p></div>
+      </div>
+    </section>
+
+    <section class="teacher-prompt">
+      <p class="eyebrow">TEACHER CHECK</p>
+      <h2>Ask before revealing the answer</h2>
+      <ol>
+        <li>What is the input in this problem?</li>
+        <li>Why do we need a loop?</li>
+        <li>What does <code>fact</code> store after each iteration?</li>
+        <li>What happens when n = 0?</li>
+      </ol>
+      <p class="closing-line">The goal: understand the pattern first, then write the program.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span>Factorial, Made Visual</span>
+    <span>Built with HTML · CSS · JavaScript</span>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
