@@ -70,3 +70,10 @@ Open `factorial-visualizer/index.html` in a browser. No installation, framework,
 6. Wait for GitHub Pages to publish the site. The URL will be shown in the Pages settings and will normally look like `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/factorial-visualizer/`.
 
 The site files must be committed to the repository's root-level `factorial-visualizer/` folder. GitHub Pages hosting is free for public repositories.
+
+
+
+
+VISUALIZER:
+
+https://hriteek-rs.github.io/python-fact/factorial-visualizer/
