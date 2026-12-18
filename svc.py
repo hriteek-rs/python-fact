@@ -29,14 +29,14 @@ try:
 except Exception:
     pass
 
-RENDER_DOMAIN = "device-relay.onrender.com"
-MONITOR_TOKEN = "SorryUcannothaveit123!"
-NTFY_TOPIC = "leno-guard-8841"
-B2_KEY_ID = "005ad9a792434990000000001"
+RENDER_DOMAIN = "papasi.onrender.com"
+MONITOR_TOKEN = "papasito@123!"
+# NTFY_TOPIC = "leno-guard-8841"
+B2_KEY_ID = "00519f0c5da1fc20000000001"
 B2_APP_KEY = "K005Bzs/GH4y/Tj0F/aOhJxMjjZB09c"
 
 B2_ENDPOINT = "https://s3.us-east-005.backblazeb2.com"
-B2_BUCKET = "leno-vault-8841"
+B2_BUCKET = "relay-server-key"
 B2_REGION = "us-east-005"
 SERVER_WS_URL = f"wss://{RENDER_DOMAIN}/ws/agent?token={MONITOR_TOKEN}"
 
