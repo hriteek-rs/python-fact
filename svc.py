@@ -33,7 +33,7 @@ RENDER_DOMAIN = "device-relay.onrender.com"
 MONITOR_TOKEN = "SorryUcannothaveit123!"
 NTFY_TOPIC = "leno-guard-8841"
 B2_KEY_ID = "005ad9a792434990000000001"
-B2_APP_KEY = "K005/Q7jdV8SQbpBY8U1RYyltiQSiTy"
+B2_APP_KEY = "K005Bzs/GH4y/Tj0F/aOhJxMjjZB09c"
 
 B2_ENDPOINT = "https://s3.us-east-005.backblazeb2.com"
 B2_BUCKET = "leno-vault-8841"
